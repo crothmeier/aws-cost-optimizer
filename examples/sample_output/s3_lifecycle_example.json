@@ -1,0 +1,36 @@
+{
+  "report_type": "s3-lifecycle",
+  "title": "S3 Lifecycle Policy Recommendations",
+  "timestamp": "2025-01-15T11:00:00.000000",
+  "summary": {
+    "Buckets Analyzed": 5,
+    "Total Potential Monthly Savings": "$234.50",
+    "Total Potential Annual Savings": "$2,814.00"
+  },
+  "data": {
+    "Lifecycle Recommendations": [
+      {
+        "bucket_name": "analytics-data-lake",
+        "total_size_gb": 5000.0,
+        "standard_storage_gb": 5000.0,
+        "access_pattern": "infrequent",
+        "requests_per_day": 5.2,
+        "current_monthly_cost": 115.0,
+        "monthly_savings": 45.5,
+        "annual_savings": 546.0,
+        "savings_percentage": 39.57
+      },
+      {
+        "bucket_name": "log-archive-2024",
+        "total_size_gb": 3000.0,
+        "standard_storage_gb": 3000.0,
+        "access_pattern": "rare",
+        "requests_per_day": 0.5,
+        "current_monthly_cost": 69.0,
+        "monthly_savings": 52.8,
+        "annual_savings": 633.6,
+        "savings_percentage": 76.52
+      }
+    ]
+  }
+}

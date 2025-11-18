@@ -1,0 +1,88 @@
+{
+  "report_type": "unused-resources",
+  "title": "Unused AWS Resources Analysis",
+  "timestamp": "2025-01-15T10:30:00.000000",
+  "summary": {
+    "Total Unattached Volumes": 15,
+    "Total Idle Instances": 3,
+    "Total Unused Elastic IPs": 5,
+    "Total Empty S3 Buckets": 8,
+    "Total Orphaned Snapshots": 12,
+    "Estimated Monthly Savings": "$456.78",
+    "Estimated Annual Savings": "$5,481.36"
+  },
+  "data": {
+    "Unattached EBS Volumes": [
+      {
+        "region": "us-east-1",
+        "volume_id": "vol-0123456789abcdef0",
+        "size_gb": 100,
+        "volume_type": "gp3",
+        "age_days": 45,
+        "monthly_cost_usd": 8.0,
+        "tags": {
+          "Name": "old-data-volume",
+          "Environment": "dev"
+        }
+      },
+      {
+        "region": "us-west-2",
+        "volume_id": "vol-0987654321fedcba0",
+        "size_gb": 500,
+        "volume_type": "gp2",
+        "age_days": 120,
+        "monthly_cost_usd": 50.0,
+        "tags": {}
+      }
+    ],
+    "Idle EC2 Instances": [
+      {
+        "region": "us-east-1",
+        "instance_id": "i-0123456789abcdef0",
+        "instance_type": "t3.medium",
+        "avg_cpu_percent": 2.3,
+        "age_days": 180,
+        "private_ip": "10.0.1.45",
+        "tags": {
+          "Name": "test-server",
+          "Owner": "engineering"
+        }
+      }
+    ],
+    "Unused Elastic IPs": [
+      {
+        "region": "us-east-1",
+        "allocation_id": "eipalloc-0123456789abcdef",
+        "public_ip": "54.123.45.67",
+        "monthly_cost_usd": 3.6,
+        "tags": {}
+      }
+    ],
+    "Empty S3 Buckets": [
+      {
+        "bucket_name": "old-backup-bucket-2023",
+        "region": "us-east-1",
+        "age_days": 365,
+        "created_date": "2024-01-15"
+      }
+    ],
+    "Orphaned Snapshots": [
+      {
+        "region": "us-east-1",
+        "snapshot_id": "snap-0123456789abcdef",
+        "volume_id": "vol-deleted123456",
+        "size_gb": 100,
+        "age_days": 200,
+        "monthly_cost_usd": 5.0,
+        "description": "Backup from deleted volume"
+      }
+    ],
+    "Implementation Commands": [
+      "# Delete unattached volumes (review carefully!):",
+      "aws ec2 delete-volume --volume-id vol-0123456789abcdef0 --region us-east-1",
+      "aws ec2 delete-volume --volume-id vol-0987654321fedcba0 --region us-west-2",
+      "# Release unused Elastic IPs:",
+      "aws ec2 release-address --allocation-id eipalloc-0123456789abcdef --region us-east-1"
+    ]
+  }
+}
